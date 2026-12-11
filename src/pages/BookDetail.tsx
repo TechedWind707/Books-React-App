@@ -23,7 +23,7 @@ export default function BookDetail() {
 
   const cover = book.coverImageUrl || book.uploadedCoverUrl || 'https://via.placeholder.com/300x450?text=No+Cover'
   const publishedReviews = (book.reviews ?? []).filter(r => r.isPublished)
-
+  const averageRating = publishedReviews.length > 0 ? publishedReviews.reduce((acc, r) => acc + r.rating, 0) / publishedReviews.length : 0
   return (
     <div className="max-w-3xl mx-auto">
       <Link to="/" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-primary mb-6">
@@ -44,6 +44,7 @@ export default function BookDetail() {
           </div>
           {book.isbn && <p className="mt-4 text-sm text-gray-500">ISBN: {book.isbn}</p>}
           {book.id && <p className="mt-4 text-sm text-gray-500">Book ID: {book.id}</p>}
+          {averageRating > 0 && <p className="mt-4 text-sm text-gray-500">Average Rating: {averageRating.toFixed(1)}<span> out of 5</span></p>}
 
           
           {publishedReviews.length > 0 && (
